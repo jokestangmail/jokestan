@@ -6,30 +6,30 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Jokestan">
-<meta name="theme-color" content="#fff7ea">
+<meta name="theme-color" content="#e8f1ee">
 <title>Jokestan</title>
 <style>
-:root{--bg:#fff7ea;--card:#ffffff;--ink:#2b2118;--muted:#8a7a66;--accent:#f59e0b;--accent2:#ea580c;--blue:#229ed9;--green:#16a34a;--line:#f0e2cc;--chip:#fdf0d8}
+:root{--bg:#e8f1ee;--card:#ffffff;--ink:#12312b;--muted:#6b7f7a;--accent:#f5b921;--accent2:#0d5c52;--blue:#0d5c52;--green:#16a34a;--line:#d7e5e0;--chip:#eef5f2}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0 auto;max-width:560px;background:var(--bg);color:var(--ink);
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Naskh Arabic",sans-serif;
- padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 110px)}
+ padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 210px)}
 header{display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:26px;font-weight:800;letter-spacing:-.5px}.logo span{color:var(--accent2)}
+.logo{font-size:24px;font-weight:800;letter-spacing:-.5px;color:var(--ink)}.logo span{color:var(--ink)}
 .gear{background:var(--card);border:1px solid var(--line);border-radius:50%;width:42px;height:42px;font-size:19px;box-shadow:0 2px 8px rgba(180,130,40,.12)}
 #stats{color:var(--muted);font-size:13px;margin:4px 2px 14px}
 .bar{height:8px;background:var(--chip);border-radius:99px;overflow:hidden;margin-bottom:16px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .4s}
+.bar i{display:block;height:100%;background:var(--accent2);border-radius:99px;transition:width .4s}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{white-space:nowrap;background:var(--card);border:1.5px solid var(--line);color:var(--muted);
  border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.card{background:var(--card);border-radius:28px;padding:24px 22px;min-height:300px;margin-top:12px;
- box-shadow:0 12px 34px rgba(180,130,40,.14);display:flex;flex-direction:column}
+.card{background:var(--card);border-radius:22px;padding:22px 20px;min-height:300px;margin-top:12px;
+ box-shadow:0 8px 26px rgba(13,92,82,.10);display:flex;flex-direction:column}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.badge{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--chip);color:#92600a}
-.badge.r{background:#fee2e2;color:#b91c1c}.badge.hot{background:#ffedd5;color:var(--accent2)}
+.badge{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.badge.r{background:#fee2e2;color:#b91c1c}.badge.hot{background:var(--accent);color:#4a3400}
 #jokeText{font-size:23px;line-height:1.9;white-space:pre-wrap;word-wrap:break-word;flex:1}
 #jokeText.rtl{direction:rtl;text-align:right}
 #jokeText.ltr{direction:ltr;text-align:left;font-size:19px;line-height:1.65}
@@ -38,18 +38,18 @@ textarea{width:100%;flex:1;min-height:240px;border:1.5px dashed var(--accent);bo
 .editHint{color:var(--muted);font-size:12.5px;margin-top:10px;line-height:1.6}
 .flip{display:flex;background:var(--chip);border-radius:999px;padding:4px;margin-top:16px}
 .flip button{flex:1;border:none;background:none;padding:10px;border-radius:999px;font-size:15px;font-weight:700;color:var(--muted)}
-.flip button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(180,130,40,.2)}
-.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);
- width:min(528px,calc(100vw - 24px));background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
- border:1px solid var(--line);border-radius:26px;padding:10px;box-shadow:0 16px 40px rgba(120,80,20,.2);z-index:20}
+.flip button.on{background:#12312b;color:#fff;box-shadow:none}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 76px);
+ width:min(528px,calc(100vw - 24px));background:rgba(232,241,238,.94);backdrop-filter:blur(14px);
+ border:1px solid var(--line);border-radius:26px;padding:10px;box-shadow:0 16px 40px rgba(13,92,82,.18);z-index:20}
 .dock .main{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .dock button{border:none;border-radius:18px;padding:16px 6px;font-size:16px;font-weight:800;color:#fff}
-#btnTelegram{background:var(--blue)}#btnVideo{background:linear-gradient(135deg,var(--accent),var(--accent2))}
+#btnTelegram{background:var(--blue);color:#fff}#btnVideo{background:var(--accent);color:#3d2c00}
 .dock .sub{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
-.dock .sub button{background:var(--chip);color:var(--ink);padding:11px 2px;font-size:13.5px;border-radius:14px}
-.tabs{display:flex;gap:6px;margin:18px 0 4px}
-.tab{flex:1;background:none;border:none;color:var(--muted);font-size:14.5px;font-weight:700;padding:10px 2px;border-bottom:3px solid transparent}
-.tab.on{color:var(--ink);border-color:var(--accent)}
+.dock .sub button{background:#fff;color:var(--ink);border:1px solid var(--line);padding:11px 2px;font-size:13.5px;border-radius:14px}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(528px,calc(100vw - 24px));display:flex;gap:4px;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:7px;z-index:30;box-shadow:0 14px 34px rgba(13,92,82,.16)}
+.tab{flex:1;background:none;border:none;color:var(--muted);font-size:13.5px;font-weight:700;padding:10px 2px;border-radius:14px}
+.tab.on{background:#12312b;color:#fff}
 .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 select,input[type=search],input[type=text]{width:100%;background:var(--card);color:var(--ink);
  border:1.5px solid var(--line);border-radius:14px;padding:11px;font-size:14.5px;font-family:inherit}
@@ -69,10 +69,56 @@ dialog .row{display:flex;gap:9px;margin-top:18px}
 dialog .row button{flex:1;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:800}
 .primary{background:var(--accent);color:#fff}.ghost{background:var(--chip);color:var(--ink)}
 .hint{color:var(--muted);font-size:13px;line-height:1.6}
+
+/* --- iPhone layout (390x844 and similar) --- */
+html{-webkit-text-size-adjust:100%}
+body{max-width:430px;padding-left:14px;padding-right:14px}
+.card{min-height:0}
+#jokeText{font-size:21.5px;line-height:1.85;max-height:46dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+textarea#editBox{min-height:200px;max-height:46dvh}
+select,input[type=search],input[type=text]{font-size:16px} /* stops iOS zoom on focus */
+.filters{grid-template-columns:1fr 1fr}
+.dock{padding:8px;border-radius:22px}
+.dock button{padding:15px 4px;font-size:15.5px}
+.dock .sub button{padding:12px 2px;font-size:13px;min-height:44px}
+.tabs{padding:6px;border-radius:18px}
+.tab{padding:11px 1px;font-size:13px;min-height:44px}
+.chip{padding:9px 13px;min-height:40px}
+#stats{font-size:12.5px}
+.logo{font-size:22px}
+.gear{width:40px;height:40px}
+details summary{min-height:40px}
+@media (max-height:700px){#jokeText{max-height:38dvh;font-size:20px}}
+
+/* --- v3.2: true app layout. Page never scrolls; the card flexes to
+   whatever height is left, the joke scrolls inside it, and the dock
+   + tab bar sit in flow below it, so nothing can overlap them. --- */
+body{height:100dvh;display:flex;flex-direction:column;overflow:hidden;
+ padding-top:calc(env(safe-area-inset-top) + 8px);
+ padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
+header,#stats,.bar,#catSel,.chips{flex:none}
+#stats{margin:2px 2px 8px}
+.bar{margin-bottom:10px}
+.chips{padding-bottom:2px}
+.card{flex:1;min-height:0;margin-top:8px;padding:16px 18px 12px}
+#jokeText{flex:1;min-height:0;max-height:none;overflow-y:auto}
+textarea#editBox{flex:1;min-height:0;max-height:none}
+.badges{margin-bottom:10px}
+.flip{flex:none;margin-top:12px}
+#listView{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+details{order:8;flex:none}
+details[open]{max-height:32dvh;overflow-y:auto}
+.dock{order:9;position:static;transform:none;width:auto;flex:none;margin-top:8px}
+.tabs{order:10;position:static;transform:none;width:auto;flex:none;margin-top:8px}
+.gear{width:44px;height:44px}
+.chip{min-height:40px}
+details summary{min-height:36px;display:flex;align-items:center}
+.editHint{flex:none}
+#toast{bottom:calc(env(safe-area-inset-bottom) + 202px)}
 </style>
 </head>
 <body>
-<header><div class="logo">😂 Joke<span>stan</span></div><button class="gear" id="btnSettings">⚙️</button></header>
+<header><div class="logo">Joke<span>stan</span></div><button class="gear" id="btnSettings">⚙️</button></header>
 <div id="stats"></div>
 <div class="bar"><i id="prog"></i></div>
 <select id="catSel" style="margin-bottom:8px;font-weight:700"></select>
@@ -104,10 +150,11 @@ dialog .row button{flex:1;border:none;border-radius:14px;padding:14px;font-size:
 <div id="listView" style="display:none"></div>
 
 <div class="tabs" id="tabs">
-  <button class="tab on" data-tab="inbox">📥 Inbox</button>
-  <button class="tab" data-tab="fav">⭐ Favorites</button>
-  <button class="tab" data-tab="used">✅ Used</button>
-  <button class="tab" data-tab="skipped">⏭ Skipped</button>
+  <button class="tab on" data-tab="inbox">Inbox</button>
+  <button class="tab" data-tab="fav">Saved</button>
+  <button class="tab" data-tab="seen">Seen</button>
+  <button class="tab" data-tab="used">Used</button>
+  <button class="tab" data-tab="skipped">Skipped</button>
 </div>
 <details>
   <summary style="color:var(--muted);font-weight:700;padding:8px 2px">Filters &amp; search</summary>
@@ -122,8 +169,8 @@ dialog .row button{flex:1;border:none;border-radius:14px;padding:14px;font-size:
 
 <div class="dock" id="dock">
   <div class="main">
-    <button id="btnTelegram">📣 Telegram</button>
-    <button id="btnVideo">🎬 Make Video</button>
+    <button id="btnTelegram">Post to Telegram</button>
+    <button id="btnVideo">Make video</button>
   </div>
   <div class="sub">
     <button id="btnSkip">⏭ Skip</button>
@@ -156,7 +203,7 @@ let state=JSON.parse(localStorage.getItem(LS)||"{}");
 state.status=state.status||{}; state.fav=state.fav||{};
 state.phonEdits=state.phonEdits||{}; state.faEdits=state.faEdits||{};
 state.settings=state.settings||{token:"",channel:"@myjokestantv",sig:"@myjokestantv"};
-state.deck=state.deck||null; state.deckPos=state.deckPos||0;
+state.deck=state.deck||null; state.deckPos=state.deckPos||0; state.seen=state.seen||{};
 let tab="inbox", cat="", mode="fa", sortMode="shuffle", rated="";
 const $=id=>document.getElementById(id);
 const save=()=>localStorage.setItem(LS,JSON.stringify(state));
@@ -189,10 +236,11 @@ if(!state.deck||state.deck.length!==JOKES.length) newDeck();
 
 function matches(j){
   const st=state.status[j.id];
-  if(tab==="inbox"&&st) return false;
+  if(tab==="inbox"&&(st||(state.seen[j.id]&&j.id!==cursorId))) return false;
   if(tab==="used"&&!(st==="telegram"||st==="video")) return false;
   if(tab==="skipped"&&st!=="skipped") return false;
   if(tab==="fav"&&!state.fav[j.id]) return false;
+  if(tab==="seen"&&!state.seen[j.id]) return false;
   if(cat&&j.sub!==cat) return false;
   if(rated&&j.rated!==rated) return false;
   if((j.votes||0)<+$("fVotes").value) return false;
@@ -211,14 +259,26 @@ function orderedList(){
 }
 let cursorId=null;
 function current(){
-  const list=orderedList(); if(!list.length) return null;
+  let list=orderedList();
+  if(!list.length&&tab==="inbox"&&Object.keys(state.seen).length){
+    // Reset ONLY when every joke still in the inbox has actually been shown.
+    // A single category/filter running out must not reset the whole pile.
+    const anyLeft=JOKES.some(j=>!state.status[j.id]);
+    const unseenLeft=JOKES.some(j=>!state.status[j.id]&&!state.seen[j.id]);
+    if(anyLeft&&!unseenLeft){ state.seen={}; save(); toast("All jokes shown 🔄 starting over"); list=orderedList(); }
+  }
+  if(!list.length) return null;
   if(cursorId&&list.some(j=>j.id===cursorId)) return byId[cursorId];
   return list[0];
 }
 function advance(){
   const list=orderedList(); if(!list.length){cursorId=null;return;}
   const i=list.findIndex(j=>j.id===cursorId);
-  cursorId=list[Math.min(i+1,list.length-1)].id;
+  // Past the last unseen joke here: clear the cursor instead of showing it
+  // again. current() then either resets (all jokes shown) or shows the
+  // "nothing unseen left here" message for this category/filter.
+  if(i>=list.length-1){cursorId=null;return;}
+  cursorId=list[i+1].id;
 }
 function toast(msg,undo){
   const t=$("toast"); t.innerHTML=msg+(undo?' <button id="undoBtn">Undo</button>':"");
@@ -229,8 +289,8 @@ function toast(msg,undo){
 function render(){
   const used=Object.values(state.status).filter(s=>s==="telegram"||s==="video").length;
   const skipped=Object.values(state.status).filter(s=>s==="skipped").length;
-  const left=JOKES.length-used-skipped;
-  $("stats").textContent=`${left} new · ${used} used · ${skipped} skipped · ${Object.keys(state.fav).length} favorites`;
+  const unseen=JOKES.filter(j=>!state.status[j.id]&&!state.seen[j.id]).length;
+  $("stats").textContent=`${unseen} unseen · ${used} used · ${skipped} skipped · ${Object.keys(state.fav).length} favorites · v3.2`;
   $("prog").style.width=((used+skipped)/JOKES.length*100)+"%";
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
   if(!$("catSel").options.length){
@@ -245,9 +305,9 @@ function render(){
   $("listView").style.display=inbox?"none":"";
   if(inbox){
     const j=current();
-    if(!j){$("badges").innerHTML="";$("jokeText").textContent="🎉 Nothing left here — change the filter or reshuffle.";
+    if(!j){$("badges").innerHTML="";$("jokeText").textContent="🎉 Nothing unseen left here — switch category/filter, or reshuffle to start over.";
       $("jokeText").className="ltr";$("editBox").style.display="none";return;}
-    cursorId=j.id;
+    cursorId=j.id; if(!state.seen[j.id]){state.seen[j.id]=Date.now();save();}
     $("badges").innerHTML=`<span class="badge">${j.sub}</span><span class="badge ${j.rated==="R"?"r":""}">${j.rated}</span>`+
       (j.votes?`<span class="badge hot">👍 ${j.votes}</span>`:"")+
       (j.jotd?`<span class="badge hot">🏆 Joke of the Day</span>`:"")+
@@ -262,6 +322,30 @@ function render(){
       if(document.activeElement!==$("editBox")) $("editBox").value=phonOf(j);
     }
     $("btnFav").textContent=state.fav[j.id]?"⭐ Favorited":"⭐ Fav";
+  }else if(tab==="seen"){
+    const items=JOKES.filter(matches).sort((a,b)=>(state.seen[b.id]||0)-(state.seen[a.id]||0));
+    if(!items.length){$("listView").innerHTML='<div class="empty">No seen jokes yet.</div>';return;}
+    const dayLabel=ts=>{ if(!ts||ts===true) return "Earlier";
+      const d=new Date(ts), now=new Date();
+      const same=(a,b)=>a.toDateString()===b.toDateString();
+      if(same(d,now)) return "Today";
+      const y=new Date(now); y.setDate(now.getDate()-1);
+      if(same(d,y)) return "Yesterday";
+      return d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}); };
+    let html="", lastDay="";
+    for(const j of items.slice(0,400)){
+      const dl=dayLabel(state.seen[j.id]);
+      if(dl!==lastDay){ html+=`<div style="font-weight:800;color:var(--muted);margin:20px 4px 2px;font-size:14px">${dl}</div>`; lastDay=dl; }
+      const st=state.status[j.id];
+      const label=st==="telegram"?"📣 Posted":st==="video"?"🎬 Video":st==="skipped"?"⏭ Skipped":state.fav[j.id]?"⭐ Saved":"👀 Seen";
+      html+=`<div class="listitem"><div class="t">${faOf(j).replace(/</g,"&lt;")}</div>
+       <div class="m"><span>${label}</span><span>${j.sub}</span><span>${j.rated}</span>${j.votes?`<span>👍 ${j.votes}</span>`:""}</div>
+       <div class="m"><button onclick="postFromList(${j.id})">Telegram</button>
+       <button onclick="videoFromList(${j.id})">Video</button>
+       <button onclick="copyFromList(${j.id})">Copy</button>
+       <button onclick="restore(${j.id})">↩ Inbox</button></div></div>`;
+    }
+    $("listView").innerHTML=html+(items.length>400?`<div class="empty">First 400 of ${items.length} seen.</div>`:"");
   }else{
     const list=orderedList();
     $("listView").innerHTML=list.length?list.slice(0,200).map(j=>{
@@ -269,12 +353,30 @@ function render(){
       const label=st==="telegram"?"📣 Posted":st==="video"?"🎬 Video":st==="skipped"?"⏭ Skipped":"📥 In inbox";
       return `<div class="listitem"><div class="t">${faOf(j).replace(/</g,"&lt;")}</div>
        <div class="m"><span>${label}</span><span>${j.sub}</span><span>${j.rated}</span>${j.votes?`<span>👍 ${j.votes}</span>`:""}
+       </div><div class="m">
+       <button onclick="postFromList(${j.id})">Post to Telegram</button>
+       <button onclick="videoFromList(${j.id})">🎬 Video</button>
+       <button onclick="copyFromList(${j.id})">📋 Copy</button>
        <button onclick="restore(${j.id})">↩ Inbox</button></div></div>`;
     }).join("")+(list.length>200?`<div class="empty">First 200 of ${list.length} — search to narrow.</div>`:"")
     :'<div class="empty">Nothing here yet.</div>';
   }
 }
-window.restore=id=>{delete state.status[id];save();toast("Back in inbox ↩");render();};
+window.copyFromList=async id=>{toast(await copyText(faOf(byId[id]))?"فارسی copied 📋":"Copy blocked");};
+window.videoFromList=async id=>{const j=byId[id];
+  const ok=await copyText(`Make a joke video from this joke (category: ${j.sub}, rated ${j.rated}):\n\n${faOf(j)}`);
+  state.status[id]="video"; save(); toast(ok?"Copied for Muse 🎬":"Moved to Used 🎬"); render();};
+window.postFromList=async id=>{const j=byId[id];
+  const{token,channel,sig}=state.settings;
+  if(!token){toast("Add your bot token in ⚙️ first");openSettings();return;}
+  try{
+    const r=await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({chat_id:channel,text:faOf(j)+(sig?`\n\n${sig}`:"")})});
+    const d=await r.json(); if(!d.ok)throw new Error(d.description||"Telegram error");
+    state.status[id]="telegram"; save(); toast("Posted to Telegram 📣"); render();
+  }catch(e){toast("❌ "+e.message);}};
+window.restore=id=>{delete state.status[id];delete state.seen[id];save();toast("Back in inbox ↩");render();};
 
 /* flip phonetic <-> farsi, converting edits */
 $("flipPhon").onclick=()=>{mode="phon";render();$("editBox").focus();};
@@ -349,7 +451,7 @@ document.querySelectorAll("#ratedChips .chip").forEach(b=>b.onclick=()=>{
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;cursorId=null;mode="fa";render();});
 ["fVotes"].forEach(id=>$(id).onchange=()=>{cursorId=null;render();});
 $("fSearch").oninput=()=>{cursorId=null;render();};
-$("btnReshuffle").onclick=()=>{newDeck();cursorId=null;toast("Deck reshuffled 🔀");render();};
+$("btnReshuffle").onclick=()=>{state.seen={};newDeck();cursorId=null;toast("Deck reshuffled 🔀");render();};
 
 /* settings */
 function openSettings(){$("setToken").value=state.settings.token;
@@ -366,11 +468,22 @@ $("btnTest").onclick=async()=>{const token=$("setToken").value.trim();
     toast(d.ok?`✅ Bot @${d.result.username} works`:"❌ "+d.description);}
   catch(e){toast("❌ "+e.message);}};
 $("btnExport").onclick=()=>{const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));
+  // Never put the bot token in a backup file that might get shared.
+  const backup=JSON.parse(JSON.stringify(state));
+  if(backup.settings) backup.settings.token="";
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}));
   a.download="jokestan-backup.json";a.click();};
 $("btnImport").onclick=()=>$("importFile").click();
 $("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;
-  try{state=JSON.parse(await f.text());save();cursorId=null;render();toast("Backup imported ✅");}
+  try{const keepToken=state.settings&&state.settings.token;
+    state=JSON.parse(await f.text());
+    state.status=state.status||{};state.fav=state.fav||{};
+    state.phonEdits=state.phonEdits||{};state.faEdits=state.faEdits||{};
+    state.settings=state.settings||{token:"",channel:"@myjokestantv",sig:"@myjokestantv"};
+    if(!state.settings.token&&keepToken)state.settings.token=keepToken;
+    state.seen=state.seen||{};
+    if(!state.deck||state.deck.length!==JOKES.length)newDeck();
+    save();cursorId=null;render();toast("Backup imported ✅");}
   catch(_){toast("❌ Bad backup file");}};
 
 /* swipe left/right on card */
